@@ -1,0 +1,51 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: mobilite-etl
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          containers:
+            - args:
+                - --season
+                - "2024"
+                - --month
+                - "6"
+                - --require-remote-stores
+              env:
+                - name: GCS_BUCKET
+                  value: mobilite
+                - name: MONGODB_URI
+                  valueFrom:
+                    secretKeyRef:
+                      key: latest
+                      name: mobilite-mongo
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      key: latest
+                      name: mobilite-pg
+              image: northamerica-northeast1-docker.pkg.dev/vanier-mobilite/cloud-run-source-deploy/mobilite-etl@sha256:a64d8390b65d523675d78cd0f9412628ae09a2a00b3302c8c4fa57423d9a374c
+              resources:
+                limits:
+                  cpu: 2000m
+                  memory: 8Gi
+              volumeMounts:
+                - mountPath: /app/data
+                  name: cloud-storage-nuh-lim
+          maxRetries: 1
+          serviceAccountName: 1021086216346-compute@developer.gserviceaccount.com
+          timeoutSeconds: "1800"
+          volumes:
+            - name: cloud-storage-nuh-lim
+              csi:
+                driver: gcsfuse.run.googleapis.com
+                readOnly: false
+                volumeAttributes:
+                  bucketName: mobilite

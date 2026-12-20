@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprint 2 roadmap · Data Engineer · Mobilité Montréal — 420-977-VA</title>
+<style>
+  :root{--bg:#f6f4ee;--ink:#1d1f24;--muted:#5d6270;--line:#dcd8cc;--card:#fff;--blue:#0f5e8f;--blue2:#e8f1f7;--green:#2a7f62;--orange:#b5651d;--purple:#7a3e9d;--red:#b03a2e;--radius:14px;--shadow:0 2px 10px rgba(0,0,0,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#0f3d5e,#0f5e8f 60%,#2a7f62);color:#fff;padding:40px 24px 30px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:-.01em}
+  header p{margin:0;opacity:.92;max-width:800px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 11px;border-radius:999px;font-size:.82rem}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:6px 24px}
+  nav button{border:0;background:transparent;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:.86rem;color:var(--muted);white-space:nowrap}
+  nav button.active,nav button:hover{background:var(--blue2);color:var(--blue);font-weight:600}
+  section.view{display:none;padding:30px 0 60px}section.view.active{display:block}
+  h2{font-size:1.45rem;margin:0 0 6px}h3{font-size:1.08rem;margin:18px 0 6px}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:860px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:14px 0}
+  .card.ex{border-left:6px solid var(--green)}.card.widget{border-left:6px solid var(--blue)}.card.warn{border-left:6px solid var(--orange)}.card.key{border-left:6px solid var(--purple);background:#faf7fd}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--blue);padding:2px 8px;border-radius:999px;margin-bottom:6px}
+  .tag.ex{background:var(--green)}.tag.warn{background:var(--orange)}.tag.key{background:var(--purple)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f0ede4;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#f0ede4;padding:1px 5px;border-radius:4px}
+  pre{background:#1d1f24;color:#e8e6df;padding:12px 14px;border-radius:10px;overflow:auto;font-size:.82rem;line-height:1.45}
+  .ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+  .ctl label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:2px;min-width:140px}
+  input[type=range]{width:180px}input[type=number]{width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:.9rem}
+  select{padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:.9rem;background:#fff}
+  .btn{border:0;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.88rem}.btn.alt{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  .out{background:#f7f9fb;border-radius:10px;padding:10px 14px;font-size:.92rem;margin-top:8px}
+  .big{font-size:1.5rem;font-weight:700;color:var(--blue)}
+  .kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:120px}.kpi b{display:block;font-size:1.25rem;color:var(--blue)}.kpi span{font-size:.78rem;color:var(--muted)}
+  svg{max-width:100%;height:auto}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 2px}
+  .quiz .q{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;margin:10px 0}
+  .quiz .opt{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;cursor:pointer}
+  .quiz .opt:hover{background:var(--blue2)}.quiz .opt.right{background:#e6f4ec;border-color:var(--green)}.quiz .opt.wrong{background:#fbe9e7;border-color:var(--red)}
+  .quiz .exp{display:none;font-size:.88rem;color:var(--muted);margin-top:6px}.quiz .q.done .exp{display:block}
+  .verdict{font-weight:700}.sig{color:var(--green)}.nsig{color:var(--red)}
+  .agenda td:first-child{white-space:nowrap;font-weight:600;color:var(--blue)}
+  .bad{color:var(--red);font-weight:600}.good{color:var(--green);font-weight:600}
+  footer{color:var(--muted);font-size:.78rem;text-align:center;padding:24px}
+  .ticket{font-size:.92rem;background:#fff7ec;border:1px dashed var(--orange);border-radius:10px;padding:10px 14px;margin-top:10px}
+</style>
+<script>
+// ---------- statistics helpers (self-contained) ----------
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=.3275911;const t=1/(1+p*x);const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);return s*y}
+function normCdf(z){return .5*(1+erf(z/Math.SQRT2))}
+function normInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];const pl=.02425,ph=1-pl;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p<=ph){q=p-.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+function lgamma(x){const g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(x<.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgamma(1-x);x-=1;let a=c[0];const t=x+g+.5;for(let i=1;i<g+2;i++)a+=c[i]/(x+i);return .5*Math.log(2*Math.PI)+(x+.5)*Math.log(t)-t+Math.log(a)}
+function betacf(a,b,x){const MAXIT=200,EPS=3e-12,FPMIN=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;let h=d;for(let m=1;m<=MAXIT;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<EPS)break}return h}
+function betai(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+function tCdf(t,df){const x=df/(df+t*t);const p=.5*betai(df/2,.5,x);return t>0?1-p:p}
+function tTwoSidedP(t,df){return 2*(1-tCdf(Math.abs(t),df))}
+function chi2P1df(x){return 2*(1-normCdf(Math.sqrt(Math.max(x,0))))}
+function welch(m1,s1,n1,m2,s2,n2){const se=Math.sqrt(s1*s1/n1+s2*s2/n2);const t=(m1-m2)/se;const df=Math.pow(s1*s1/n1+s2*s2/n2,2)/(Math.pow(s1*s1/n1,2)/(n1-1)+Math.pow(s2*s2/n2,2)/(n2-1));const sp=Math.sqrt(((n1-1)*s1*s1+(n2-1)*s2*s2)/(n1+n2-2));return{t,df,p:tTwoSidedP(t,df),d:(m1-m2)/sp,se,ciLo:(m1-m2)-1.96*se,ciHi:(m1-m2)+1.96*se}}
+function twoProp(k1,n1,k2,n2){const p1=k1/n1,p2=k2/n2,pp=(k1+k2)/(n1+n2);const se0=Math.sqrt(pp*(1-pp)*(1/n1+1/n2));const z=(p1-p2)/se0;const se=Math.sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2);const chi2=z*z;return{p1,p2,z,chi2,p:2*(1-normCdf(Math.abs(z))),diff:p1-p2,ciLo:p1-p2-1.96*se,ciHi:p1-p2+1.96*se,rr:p1/p2,h:2*Math.asin(Math.sqrt(p1))-2*Math.asin(Math.sqrt(p2))}}
+function nForProps(p1,p2,alpha,power){const za=normInv(1-alpha/2),zb=normInv(power);const pbar=(p1+p2)/2;return Math.ceil(Math.pow(za*Math.sqrt(2*pbar*(1-pbar))+zb*Math.sqrt(p1*(1-p1)+p2*(1-p2)),2)/Math.pow(p1-p2,2))}
+function nForMeans(d,alpha,power){const za=normInv(1-alpha/2),zb=normInv(power);return Math.ceil(2*Math.pow((za+zb)/d,2))}
+function dLabel(d){d=Math.abs(d);return d<.2?"negligible":d<.5?"small":d<.8?"medium":"large"}
+function fmt(x,k=2){return Number(x).toLocaleString("en-CA",{maximumFractionDigits:k,minimumFractionDigits:k})}
+function pfmt(p){return p<.0001?"< 0.0001":p.toFixed(4)}
+function randn(){let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+// ---------- tiny SVG helpers ----------
+function svgBars(el,labels,vals,opts={}){const W=opts.w||520,H=opts.h||220,pad=40,max=opts.max||Math.max(...vals)*1.15;const bw=(W-pad-10)/vals.length;let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;s+=`<line x1="${pad}" y1="${H-30}" x2="${W-5}" y2="${H-30}" stroke="#999"/>`;vals.forEach((v,i)=>{const h=(H-40)*v/max;const x=pad+i*bw+bw*.15;const col=(opts.colors&&opts.colors[i])||"#0f5e8f";s+=`<rect x="${x}" y="${H-30-h}" width="${bw*.7}" height="${h}" fill="${col}" rx="3"/>`;s+=`<text x="${x+bw*.35}" y="${H-30-h-4}" font-size="11" text-anchor="middle" fill="#333">${opts.fmt?opts.fmt(v):v}</text>`;s+=`<text x="${x+bw*.35}" y="${H-14}" font-size="11" text-anchor="middle" fill="#555">${labels[i]}</text>`});if(opts.title)s+=`<text x="${pad}" y="14" font-size="12" font-weight="600" fill="#333">${opts.title}</text>`;s+="</svg>";el.innerHTML=s}
+function svgCurves(el,curves,opts={}){const W=opts.w||520,H=opts.h||200,xmin=opts.xmin,xmax=opts.xmax;let ymax=0;curves.forEach(c=>c.pts.forEach(p=>{if(p[1]>ymax)ymax=p[1]}));ymax=opts.ymax||ymax*1.1;const X=x=>10+(x-xmin)/(xmax-xmin)*(W-20),Y=y=>H-20-y/ymax*(H-30);let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="${H-20}" x2="${W-10}" y2="${H-20}" stroke="#999"/>`;curves.forEach(c=>{const d=c.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");s+=`<path d="${d}" fill="${c.fill||"none"}" stroke="${c.color}" stroke-width="2" opacity="${c.op||1}"/>`;if(c.label)s+=`<text x="${X(c.lx)}" y="${Y(c.ly)}" font-size="11" fill="${c.color}">${c.label}</text>`});(opts.vlines||[]).forEach(v=>{s+=`<line x1="${X(v.x)}" y1="20" x2="${X(v.x)}" y2="${H-20}" stroke="${v.color||"#b5651d"}" stroke-dasharray="4 3"/><text x="${X(v.x)+4}" y="30" font-size="11" fill="${v.color||"#b5651d"}">${v.label||""}</text>`});(opts.ticks||[]).forEach(t=>{s+=`<text x="${X(t)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#555">${t}</text>`});s+="</svg>";el.innerHTML=s}
+function normPts(mu,sd,xmin,xmax,n=120){const pts=[];for(let i=0;i<=n;i++){const x=xmin+(xmax-xmin)*i/n;pts.push([x,Math.exp(-.5*Math.pow((x-mu)/sd,2))/(sd*Math.sqrt(2*Math.PI))])}return pts}
+// ---------- nav & quiz ----------
+function setupNav(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id===b.dataset.view));window.scrollTo({top:0})})}
+function buildQuiz(el,qs,key){let score=0,done=0;qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<b>${i+1}. ${q.q}</b>`;q.opts.forEach((o,j)=>{const s=document.createElement('span');s.className='opt';s.textContent=o;s.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');done++;if(j===q.a){s.classList.add('right');score++}else{s.classList.add('wrong');d.querySelectorAll('.opt')[q.a].classList.add('right')}el.querySelector('.score').textContent=`Score: ${score} / ${done} answered (${qs.length} questions)`;try{localStorage.setItem(key,JSON.stringify({score,done}))}catch(e){}};d.appendChild(s)});const e=document.createElement('div');e.className='exp';e.textContent=q.exp;d.appendChild(e);el.appendChild(d)});const sc=document.createElement('div');sc.className='score';sc.style.cssText='font-weight:700;margin-top:8px';sc.textContent='Score: 0 / 0 answered';el.appendChild(sc)}
+</script>
+</head><body>
+<header><div class="wrap">
+  <h1>Sprint 2 roadmap · Data Engineer · Mobilité Montréal</h1>
+  <p>From raw BIXI files and a weather API to trusted marts in PostgreSQL, on a schedule, with the pipeline watching itself. Every step below says what to do, how, what "done" looks like, the concept behind it, and the mistake most people make there. Tick boxes as you go — progress is saved in your browser.</p>
+  <div class="meta"><span class="chip">420-977-VA · Sprint 2</span><span class="chip">Tue 8 Dec → Sun 20 Dec 2026</span><span class="chip">Checkpoint Sat 12 Dec</span><span class="chip">Submission Sun 20 Dec 23:59</span><span class="chip">MongoDB (bronze) · parquet (silver) · PostgreSQL (gold) · GCP ×2</span></div>
+</div></header>
+<nav><div class="wrap">
+  <button data-view="map" class="active">Workflow map</button>
+  <button data-view="cal">Calendar</button>
+  <button data-view="steps">Steps 0–9</button>
+  <button data-view="m2p">MongoDB → PostgreSQL</button>
+  <button data-view="concepts">Concepts explained</button>
+  <button data-view="quality">Gates & drift</button>
+  <button data-view="deploy">Deployment</button>
+  <button data-view="check">Checkpoint & submission</button>
+  <button data-view="rubric">Rubric</button>
+  <button data-view="help">Stuck?</button>
+</div></nav>
+<div class="wrap">
+
+<!-- MAP -->
+<section class="view active" id="map">
+  <h2>The workflow, end to end</h2>
+  <p class="lead">Click any stage in the diagram to see what happens there, which files do it, and what the stage must guarantee to the next one. The order is not negotiable: nothing is transformed before it is registered, nothing is loaded before it is validated, nothing is scheduled before it is idempotent.</p>
+  <div class="card" style="padding:14px 18px">
+  <svg id="flow" viewBox="0 0 1120 400" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" style="cursor:pointer">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5d6270"/></marker></defs>
+    <g data-stage="sources"><rect x="10" y="60" width="170" height="60" rx="10" fill="#fff" stroke="#0f5e8f" stroke-width="2"/><text x="95" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#0f5e8f">1 · Sources</text><text x="95" y="103" text-anchor="middle" font-size="11" fill="#5d6270">BIXI files · Open-Meteo API</text></g>
+    <g data-stage="bronze"><rect x="210" y="40" width="190" height="100" rx="10" fill="#fff7ec" stroke="#b5651d" stroke-width="2"/><text x="305" y="64" text-anchor="middle" font-size="13" font-weight="600">2 · Bronze</text><text x="305" y="83" text-anchor="middle" font-size="11" fill="#5d6270">raw files kept as-is</text><text x="305" y="99" text-anchor="middle" font-size="11" fill="#5d6270">MongoDB: manifest, raw JSON,</text><text x="305" y="115" text-anchor="middle" font-size="11" fill="#5d6270">run log, DQ results</text></g>
+    <g data-stage="registry"><rect x="430" y="40" width="170" height="100" rx="10" fill="#e8f1f7" stroke="#0f5e8f" stroke-width="2"/><text x="515" y="64" text-anchor="middle" font-size="13" font-weight="600">3 · Schema registry</text><text x="515" y="83" text-anchor="middle" font-size="11" fill="#5d6270">detect era_a / era_b / era_c</text><text x="515" y="99" text-anchor="middle" font-size="11" fill="#5d6270">one adapter per era</text><text x="515" y="115" text-anchor="middle" font-size="11" fill="#b03a2e" font-weight="600">unknown ⇒ STOP</text></g>
+    <g data-stage="silver"><rect x="630" y="40" width="190" height="100" rx="10" fill="#e8f1f7" stroke="#0f5e8f" stroke-width="2"/><text x="725" y="64" text-anchor="middle" font-size="13" font-weight="600">4 · Silver</text><text x="725" y="83" text-anchor="middle" font-size="11" fill="#5d6270">clean (count every fix)</text><text x="725" y="99" text-anchor="middle" font-size="11" fill="#5d6270">pandera gates ⇒ fail run</text><text x="725" y="115" text-anchor="middle" font-size="11" fill="#5d6270">parquet season=/month=</text></g>
+    <g data-stage="gold"><rect x="850" y="40" width="260" height="100" rx="10" fill="#e6f4ec" stroke="#2a7f62" stroke-width="2"/><text x="980" y="64" text-anchor="middle" font-size="13" font-weight="600">5 · Gold (PostgreSQL)</text><text x="980" y="83" text-anchor="middle" font-size="11" fill="#5d6270">daily_rides · hourly_profile</text><text x="980" y="99" text-anchor="middle" font-size="11" fill="#5d6270">station_day · weather_daily · ops.*</text><text x="980" y="115" text-anchor="middle" font-size="11" fill="#2a7f62" font-weight="600">delete-insert by month</text></g>
+    <line x1="180" y1="90" x2="208" y2="90" stroke="#5d6270" stroke-width="1.5" marker-end="url(#ar)"/><line x1="400" y1="90" x2="428" y2="90" stroke="#5d6270" stroke-width="1.5" marker-end="url(#ar)"/><line x1="600" y1="90" x2="628" y2="90" stroke="#5d6270" stroke-width="1.5" marker-end="url(#ar)"/><line x1="820" y1="90" x2="848" y2="90" stroke="#5d6270" stroke-width="1.5" marker-end="url(#ar)"/>
+    <g data-stage="m2p"><rect x="210" y="170" width="610" height="56" rx="10" fill="#faf7fd" stroke="#7a3e9d" stroke-width="2"/><text x="515" y="193" text-anchor="middle" font-size="13" font-weight="600" fill="#7a3e9d">6 · MongoDB documents → PostgreSQL rows</text><text x="515" y="212" text-anchor="middle" font-size="11" fill="#5d6270">weather_raw ⇒ weather_hourly · file_manifest ⇒ ops.schema_registry · dq_results ⇒ ops.dq_results</text></g>
+    <line x1="305" y1="140" x2="305" y2="168" stroke="#7a3e9d" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/><line x1="820" y1="198" x2="980" y2="142" stroke="#7a3e9d" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+    <g data-stage="drift"><rect x="850" y="170" width="260" height="56" rx="10" fill="#fff" stroke="#b03a2e" stroke-width="2"/><text x="980" y="193" text-anchor="middle" font-size="13" font-weight="600" fill="#b03a2e">7 · Drift report</text><text x="980" y="212" text-anchor="middle" font-size="11" fill="#5d6270">schema · KPI continuity · PSI / KS</text></g>
+    <g data-stage="orch"><rect x="10" y="260" width="1100" height="56" rx="10" fill="#fff" stroke="#7a3e9d" stroke-width="2"/><text x="30" y="283" font-size="13" font-weight="600" fill="#7a3e9d">8 · Orchestration — python -m src.run_pipeline --season YYYY --month MM  →  exit 0 (ok) / exit 1 (stopped)</text><text x="30" y="303" font-size="11" fill="#5d6270">Path A: Compute Engine VM + cron (no Docker) · Path B: Dockerfile → Cloud Run Job + Cloud Scheduler (secrets in Secret Manager) · prove idempotency on both</text></g>
+    <g data-stage="docs"><rect x="10" y="334" width="1100" height="56" rx="10" fill="#fff" stroke="#5d6270" stroke-width="1.5"/><text x="30" y="357" font-size="13" font-weight="600">9 · Evidence — architecture diagram · five design decisions · LIMITATIONS.md · executive summary · README that runs from a fresh clone</text><text x="30" y="377" font-size="11" fill="#5d6270">Checkpoint Sat 12 Dec: stages 1–5 on the sample, drift 2021→2023 · Submission Sun 20 Dec: everything, on ≥ 3 real seasons spanning 2022</text></g>
+  </svg></div>
+  <div class="card widget" id="stageCard"><span class="tag">Stage</span><h3 id="stTitle">Click a stage</h3><div id="stBody"></div></div>
+  <div class="out" style="margin:14px 0"><b id="progressTxt"></b><div style="height:12px;background:#e9e6dc;border-radius:6px;overflow:hidden;margin-top:6px"><div id="progressBar" style="height:100%;width:0;background:var(--green)"></div></div></div>
+  <div class="card key"><span class="tag key">Rule of the sprint</span><p style="margin:0">A pipeline is judged by what it does when the data is wrong. Yours must <b>stop</b> on a schema it does not know, <b>stop</b> on a failed gate, <b>count</b> every repair it makes, and <b>not change</b> a single number when run twice. Correct output on clean data is the easy part.</p></div>
+</section>
+
+<!-- CALENDAR -->
+<section class="view" id="cal">
+  <h2>Calendar · 8 → 20 December</h2>
+  <p class="lead">Four lab sessions and one lecture. The checkpoint on Saturday 12 December is where the architecture gets corrected before you build on it.</p>
+  <table class="agenda"><thead><tr><th>Date</th><th>Session</th><th>Steps</th><th>Leave with</th></tr></thead><tbody>
+    <tr><td>Tue 8 Dec</td><td>Lab 1 (4 h)</td><td>0 · 1 · 2</td><td>Atlas + Neon reachable from <code>src/storage.py</code>; sample data in <code>data/bronze</code>; every file registered in <code>file_manifest</code> with sha256 and era; weather JSON in <code>weather_raw</code></td></tr>
+    <tr><td>Wed 9 – Fri 11 Dec</td><td>Homework (~4 h)</td><td>3 · 4</td><td>Three adapters mapping to the silver schema; <code>SchemaDriftError</code> on a fake header; cleaning rules with counts; first pandera gate</td></tr>
+    <tr><td><b>Sat 12 Dec</b></td><td><b>Lab 2 (3 h) — CHECKPOINT</b></td><td>5 · 6 · 7</td><td>Gold marts in Neon; Mongo documents landed as <code>ops.*</code> tables; idempotency proven; drift 2021→2023 report; 10-minute review with the instructor</td></tr>
+    <tr><td>Mon 14 Dec</td><td>Lecture (4 h)</td><td>—</td><td>ETL/ELT, medallion, idempotency, MongoDB from zero, data contracts; GCP batch deployment; drift as data quality</td></tr>
+    <tr><td>Tue 15 Dec</td><td>Lab 3 (4 h)</td><td>8</td><td>Both deployments running on a schedule; secrets outside code; a gated failure visible in logs; comparison table started</td></tr>
+    <tr><td>Wed 16 – Fri 18 Dec</td><td>Homework (~4 h)</td><td>real data · 9</td><td>Three real seasons spanning 2022 processed into Neon; drift across the break; architecture diagram and five decisions drafted</td></tr>
+    <tr><td>Sat 19 Dec</td><td>Lab 4 (3 h)</td><td>9</td><td>Fresh-clone test by a classmate; LIMITATIONS.md; executive summary; README</td></tr>
+    <tr><td><b>Sun 20 Dec, 23:59</b></td><td><b>Submission</b></td><td>—</td><td>Repository link on the course space</td></tr>
+  </tbody></table>
+</section>
+
+<!-- STEPS -->
+<section class="view" id="steps">
+  <h2>Steps 0–9</h2>
+  <p class="lead">Each step: what, how, the concept it relies on, "done when" (tick), and the common mistake.</p>
+  <div id="stepsArea"></div>
+</section>
+
+<!-- MONGO → POSTGRES -->
+<section class="view" id="m2p">
+  <h2>MongoDB documents → PostgreSQL rows, step by step</h2>
+  <p class="lead">MongoDB stores <b>documents</b>: nested JSON, arrays, optional fields, no fixed schema. PostgreSQL stores <b>rows</b>: flat, typed, keyed. Moving data from one to the other is a design exercise, not a copy. Here is the procedure the pipeline follows, then a live transformer you can try on real documents from this project.</p>
+  <div class="grid2">
+    <div class="card"><h3>The seven steps</h3><ol>
+      <li><b>Decide the grain.</b> What is one row? For <code>weather_raw</code> the document is one <em>month</em>, but the useful row is one <em>hour</em>. For <code>file_manifest</code> one document = one row.</li>
+      <li><b>Inventory the fields.</b> Scalars (strings, numbers, booleans, dates), nested objects, arrays of scalars, arrays of objects. Each kind has its own rule.</li>
+      <li><b>Flatten nested objects</b> into prefixed columns: <code>payload.hourly_units.temperature_2m</code> → <code>unit_temperature_2m</code> (or drop it if it is metadata you can regenerate).</li>
+      <li><b>Explode arrays.</b> Parallel arrays of equal length (Open-Meteo's <code>time[]</code>, <code>temperature_2m[]</code>…) are zipped into rows: row <em>i</em> = (<code>time[i]</code>, <code>temperature_2m[i]</code>, …). Arrays of objects become a child table with a foreign key to the parent.</li>
+      <li><b>Type every column.</b> ISO strings → <code>TIMESTAMP</code> (with timezone decided explicitly), numbers → <code>NUMERIC</code>/<code>DOUBLE PRECISION</code>, free text → <code>TEXT</code>, lists you keep as-is → <code>JSONB</code>. Decide NULL rules now.</li>
+      <li><b>Choose the key and the load rule.</b> Natural key (<code>ts</code> for hourly weather, <code>sha256</code> for files) → <code>PRIMARY KEY</code>; load with <code>INSERT … ON CONFLICT DO UPDATE</code> (upsert) or delete-insert by partition. Never append blindly.</li>
+      <li><b>Keep the provenance.</b> A column pointing back to the source document (<code>source_doc_id</code>, <code>loaded_at</code>) so any row can be traced to the JSON it came from.</li></ol></div>
+    <div class="card"><h3>What stays in MongoDB and why</h3><ul>
+      <li><b>The raw API payload</b> — it is the evidence. If a transformation is wrong next month, you re-derive from it. Postgres gets the tidy version; Mongo keeps the original.</li>
+      <li><b>Manifests and run logs</b> — one document per event, shape evolves freely (new fields when a new era appears). You copy a projection to <code>ops.*</code> for SQL reporting.</li>
+      <li><b>Nothing high-volume and flat.</b> Millions of rides are rows, not documents: parquet for the lake, Postgres for the marts. Putting rides in Mongo would blow the free tier and buy nothing.</li></ul>
+      <p style="margin-top:8px">Rule of thumb: <em>semi-structured, append-only, evidence</em> → MongoDB; <em>flat, keyed, queried by analysts</em> → PostgreSQL; <em>large and columnar</em> → parquet.</p></div>
+  </div>
+
+  <div class="card widget"><span class="tag">Interactive</span><h3>Live transformer — pick a document from this project</h3>
+    <div class="ctl"><label>Document<select id="docSel"><option value="weather">weather_raw (Open-Meteo month)</option><option value="manifest">file_manifest (one raw file)</option><option value="dq">dq_results (one silver run)</option><option value="runs">pipeline_runs (one step)</option></select></label><label>Timezone rule for ISO strings<select id="tzSel"><option value="local">interpret as America/Toronto</option><option value="utc">interpret as UTC</option></select></label></div>
+    <div class="grid2">
+      <div><h4 style="margin:6px 0">1 · The document (as stored in MongoDB)</h4><pre id="docPre" style="max-height:320px"></pre></div>
+      <div><h4 style="margin:6px 0">2 · Field inventory and decision</h4><div id="invPre" style="font-size:.85rem"></div></div>
+    </div>
+    <h4 style="margin:12px 0 6px">3 · Rows that come out (first 4)</h4><div id="rowsPre" style="overflow:auto"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><h4 style="margin:6px 0">4 · DDL for PostgreSQL</h4><pre id="ddlPre"></pre></div>
+      <div><h4 style="margin:6px 0">5 · Idempotent load (upsert)</h4><pre id="upsertPre"></pre></div>
+    </div>
+    <h4 style="margin:12px 0 6px">6 · The same thing in Python (what <code>src/</code> does)</h4><pre id="pyPre"></pre>
+  </div>
+
+  <div class="card warn"><span class="tag warn">Five traps in document → row</span><ul style="margin:6px 0 0">
+    <li><b>Parallel arrays of unequal length.</b> If <code>time[]</code> has 744 entries and <code>temperature_2m[]</code> has 738, zipping silently misaligns every hour after the gap. Assert equal lengths; stop if not.</li>
+    <li><b>Timezone by assumption.</b> Open-Meteo returns local-time strings because we asked for <code>timezone=America/Toronto</code>; BIXI's 2022+ files are epoch ms in UTC. Decide per source, write it down, store tz-aware.</li>
+    <li><b>Optional fields.</b> A document missing <code>rows_in</code> is not an error in Mongo; in Postgres it must become NULL (not 0, not the previous row's value).</li>
+    <li><b>Duplicates across documents.</b> Two <code>weather_raw</code> documents can overlap (re-fetch). The hour is the key: upsert on <code>ts</code>, don't append.</li>
+    <li><b>Losing the link.</b> Without <code>source_doc_id</code> you cannot answer "where did this row come from?" — the first question in any incident.</li></ul></div>
+</section>
+
+<!-- CONCEPTS -->
+<section class="view" id="concepts">
+  <h2>Concepts this sprint relies on</h2>
+  <p class="lead">Short, in the order you meet them. Each one links to the step where you apply it.</p>
+  <div id="conceptsArea"></div>
+</section>
+
+<!-- QUALITY -->
+<section class="view" id="quality">
+  <h2>Quality gates and drift — how the pipeline watches itself</h2>
+  <div class="grid2">
+    <div class="card"><h3>Hard gate vs warning</h3><table><tr><th>Check</th><th>Kind</th><th>Why</th></tr>
+      <tr><td>Unknown file header</td><td class="bad">Stop</td><td>Guessing a schema produces plausible wrong numbers</td></tr>
+      <tr><td>Duration outside 60 s – 2 h after cleaning</td><td class="bad">Stop</td><td>Means a cleaning rule is broken, not the data</td></tr>
+      <tr><td>Coordinates outside Montréal after repair</td><td class="bad">Stop</td><td>Same</td></tr>
+      <tr><td>Parallel weather arrays of unequal length</td><td class="bad">Stop</td><td>Misaligned hours poison every join</td></tr>
+      <tr><td>Duplicate share &gt; 5 %</td><td class="good">Warn</td><td>A re-export; handled, but someone should know</td></tr>
+      <tr><td>Missing end station &gt; 2 %</td><td class="good">Warn</td><td>Operational signal, not a data bug</td></tr>
+      <tr><td>Row count vs manifest differs</td><td class="good">Warn + log</td><td>Expected after cleaning; the delta is the cleaning log</td></tr></table>
+      <p style="margin-top:8px">Write the gate in <b>pandera</b> (schema + range checks), the warnings as thresholds in a dict, and record both in <code>dq_results</code>. A gate that only prints is not a gate.</p></div>
+    <div class="card widget"><span class="tag">Interactive</span><h3>PSI explorer — when is a shift "drift"?</h3>
+      <div class="ctl"><label>Shift of the 2024 median vs 2023 (%)<input type="range" id="shift" min="-40" max="40" step="2" value="-24"></label><label>Spread change (%)<input type="range" id="spread" min="-30" max="30" step="5" value="0"></label></div>
+      <div id="psiChart"></div><div class="out" id="psiOut"></div>
+      <p style="font-size:.88rem;color:var(--muted)">PSI = Σ (cur − ref) · ln(cur / ref) over 10 quantile bins of the reference. &lt; 0.10 stable · 0.10–0.25 moderate · &gt; 0.25 major. KS gives a p-value, but with 400 000 rides it is ~0 for any shift — PSI carries the decision.</p></div>
+  </div>
+  <div class="card"><h3>Three kinds of drift, three owners</h3><table><tr><th>Kind</th><th>Signal in this project</th><th>Who acts</th></tr>
+    <tr><td>Schema drift</td><td>Header changes (2021 → 2022): columns renamed, dropped, re-encoded</td><td>Data engineer: new adapter, re-run</td></tr>
+    <tr><td>KPI continuity break</td><td><code>is_member</code> goes from 100 % to 0 % populated — the metric is <em>unavailable</em>, not zero</td><td>Engineer flags; analyst decides how to report</td></tr>
+    <tr><td>Distribution drift</td><td>2023 → 2024: median duration −24 %, evening peak +1 h, same schema</td><td>Analyst / data scientist: behaviour changed (e-bikes); models need retraining</td></tr></table></div>
+</section>
+
+<!-- DEPLOY -->
+<section class="view" id="deploy">
+  <h2>Deployment — the same job, two ways</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag warn">Path A · no Docker</span><h3>Compute Engine VM + cron</h3><ol><li>Create an e2-medium VM (northamerica-northeast1), SSH in.</li><li>Install Python, clone, venv, <code>pip install -r requirements.txt</code>.</li><li>Write <code>.env</code> on the VM (chmod 600).</li><li>Pull bronze files from the bucket; run <code>python -m src.run_pipeline --sample</code> once.</li><li><code>crontab -e</code>: 1st of the month 06:15 → run last month; log to <code>data/logs/cron.log</code>.</li><li>Prove idempotency: run the same month twice, compare counts.</li></ol><p style="font-size:.88rem;color:var(--muted)">What you did by hand is the argument for Path B. Write each item down.</p></div>
+    <div class="card"><span class="tag">Path B · Docker</span><h3>Cloud Run Job + Cloud Scheduler</h3><ol><li>Secrets: <code>gcloud secrets create</code> for <code>MONGODB_URI</code> and <code>DATABASE_URL</code>.</li><li><code>gcloud run jobs deploy mobilite-etl --source . --set-secrets …</code> (Cloud Build uses the Dockerfile).</li><li><code>gcloud run jobs execute … --wait</code>; read the logs.</li><li>Cloud Scheduler: cron <code>15 6 1 * *</code>, time zone America/Toronto, POST to the job's run URL.</li><li>Trigger a failure on purpose (fake file with unknown header) and show the failed execution.</li><li>Prove idempotency the same way.</li></ol><p style="font-size:.88rem;color:var(--muted)">The image never contains a secret; the job runs only when triggered; scale to zero.</p></div>
+  </div>
+  <div class="card"><h3>Comparison table (fill it from experience — it goes in the README)</h3><table><tr><th></th><th>Path A</th><th>Path B</th></tr><tr><td>Steps by hand</td><td>…</td><td>…</td></tr><tr><td>Redeploy after a code change</td><td>…</td><td>…</td></tr><tr><td>What runs (and costs) when nothing is scheduled</td><td>…</td><td>…</td></tr><tr><td>Where the secrets live</td><td>…</td><td>…</td></tr><tr><td>How you learn a run failed</td><td>…</td><td>…</td></tr><tr><td>What breaks if the host's Python changes</td><td>…</td><td>…</td></tr></table></div>
+</section>
+
+<!-- CHECK -->
+<section class="view" id="check">
+  <h2>Checkpoint (Sat 12 Dec) and submission (Sun 20 Dec)</h2>
+  <div class="grid2">
+    <div class="card ex"><span class="tag ex">Checkpoint · Sat 12 Dec</span><h3>Show, in this order (10 min)</h3><div id="cpList"></div></div>
+    <div class="card warn"><span class="tag warn">Submission · Sun 20 Dec 23:59</span><h3>Repository must contain</h3><div id="subList"></div></div>
+  </div>
+</section>
+
+<!-- RUBRIC -->
+<section class="view" id="rubric">
+  <h2>Rubric</h2>
+  <p class="lead">First weighted sprint: the architecture diagram and design decisions are the Sprint 2 part of the Design & Architecture report (7 of 15 %); both deployments count toward the Deployment Demo component. Internal weights below; one revision possible within three days; honesty bonus +5.</p>
+  <table><thead><tr><th>Criterion</th><th>Pts</th><th>Pass looks like</th><th>Steps</th></tr></thead><tbody>
+    <tr><td>Bronze and manifest</td><td>10</td><td>Files hashed and registered; raw API JSON stored as received; re-registration is a no-op; run log exists</td><td>2</td></tr>
+    <tr><td>Schema registry and adapters</td><td>20</td><td>Three eras detected and mapped; unknown header stops the run; each era's missing fields handled explicitly</td><td>3</td></tr>
+    <tr><td>Silver cleaning and gates</td><td>20</td><td>≥ 10 planted defects found and counted; hard gates vs warnings justified; parquet partitions; weather gaps and DST handled</td><td>4</td></tr>
+    <tr><td>Gold marts, Mongo → Postgres, idempotency</td><td>15</td><td>Marts correct; documents landed as typed tables with keys; delete-insert / upsert proven with before/after counts; member_share NULL after 2021</td><td>5 · 6</td></tr>
+    <tr><td>Drift report</td><td>10</td><td>Two season pairs; schema vs behaviour distinguished; thresholds stated; says who should act</td><td>7</td></tr>
+    <tr><td>Deployment, both paths</td><td>15</td><td>Both run on a schedule; secrets outside code and image; exit code surfaces failures; comparison table from experience</td><td>8</td></tr>
+    <tr><td>Architecture and decisions</td><td>10</td><td>Diagram complete; five decisions with the rejected alternative</td><td>9</td></tr>
+    <tr><td>Honesty bonus</td><td>+5</td><td>LIMITATIONS.md names what the marts cannot say and why</td><td>9</td></tr>
+  </tbody></table>
+</section>
+
+<!-- HELP -->
+<section class="view" id="help">
+  <h2>Stuck? Read this first</h2>
+  <details><summary><code>bronze store: local JSONL</code> although I set MONGODB_URI</summary><p>Atlas refuses the connection: add your IP (or 0.0.0.0/0 for the sprint) in <em>Network Access</em>, check the password has no unescaped <code>@</code> or <code>:</code> (URL-encode it), and that the URI ends with <code>?retryWrites=true&amp;w=majority</code>. The fallback lets you keep working — but the checkpoint requires Atlas.</p></details>
+  <details><summary><code>SchemaDriftError</code> on a real BIXI file</summary><p>Good — that is the pipeline doing its job. Print the header, compare with the three eras in <code>schema_registry.py</code>. Trailing spaces, a BOM, or a lowercase variant? Normalise the header before fingerprinting. A truly new layout? Register era_d with its adapter and say so in the README.</p></details>
+  <details><summary>My ride counts double every time I run the pipeline</summary><p>Append-only load. Either delete-insert by (season, month) before writing or upsert on <code>ride_id</code>/<code>date</code>. The notebook's before/after cell must show identical counts.</p></details>
+  <details><summary>Hours are shifted by 4–5 h in 2023–2024 vs 2021</summary><p>Epoch ms are UTC; 2014–2021 strings are local. Convert era_c with <code>utc=True</code> then <code>tz_convert("America/Toronto")</code>; localise era_a/b with <code>tz_localize</code>. Never compare naive to aware.</p></details>
+  <details><summary>pandera complains about the datetime dtype</summary><p>Declare the column as <code>pd.DatetimeTZDtype(tz="America/Toronto")</code>, and make sure every adapter produces tz-aware timestamps. A naive column from one era will fail — correctly.</p></details>
+  <details><summary>Weather hours are misaligned after a month with missing values</summary><p>You zipped arrays of unequal length. Assert equal lengths, build the DataFrame from <code>time[]</code>, reindex on a full hourly range, leave gaps as NaN.</p></details>
+  <details><summary>November has one more row than hours in the month</summary><p>DST fall-back: 01:00 occurs twice. <code>tz_localize(ambiguous="NaT")</code> drops it (document that), or <code>ambiguous="infer"</code> keeps both with the right offsets.</p></details>
+  <details><summary>Neon free tier runs out of space with real seasons</summary><p>Rides do not go to Postgres — only marts. If <code>station_day</code> is too large, keep the last N seasons or aggregate to station-week. Explain the trade-off in the decisions.</p></details>
+  <details><summary>Cloud Run Job cannot see my bronze files</summary><p>Its disk is ephemeral. Download the month's file at run time or copy from the bucket in an entrypoint script (<code>gcloud storage cp</code>), or mount with gcsfuse. State which you chose and why.</p></details>
+  <div class="ticket"><b>Ask for help the right way:</b> the command you ran, the exact error, the file and era concerned, and what you already checked.</div>
+</section>
+</div>
+<footer>420-977-VA · Sprint 2 roadmap · Steve Ataky, Ph.D. · Vanier College Continuing Education</footer>
+
+<script>
+setupNav();
+// ---------------- stage details for the diagram
+const STAGES={
+ sources:{t:"1 · Sources",b:"<b>BIXI open data</b> — one zip per season on bixi.com (CC BY 4.0). Three formats: 2014–2020 (<code>start_station_code</code>, local time strings, station file), 2021 (<code>emplacement_pk_*</code>, station file with <code>pk</code>), 2022+ (<code>STARTSTATIONNAME…STARTTIMEMS</code>, epoch ms UTC, coordinates on every row, no duration, no member flag). <b>Open-Meteo archive API</b> — <code>archive-api.open-meteo.com/v1/archive?latitude=45.51&amp;longitude=-73.59&amp;start_date=…&amp;end_date=…&amp;hourly=temperature_2m,precipitation,…&amp;timezone=America/Toronto</code>, JSON, no key.<br><b>Guarantee to the next stage:</b> nothing — sources owe you nothing, which is why bronze exists.<br><b>Files:</b> <code>src/download_bixi.py</code>, <code>src/bronze.fetch_weather</code>."},
+ bronze:{t:"2 · Bronze — land it, hash it, record it",b:"Raw files are stored exactly as received (local <code>data/bronze</code> or <code>gs://bucket/bronze</code>). Each file gets a document in MongoDB <code>file_manifest</code>: sha256, size, header, detected era, processed flag. The weather API response is stored whole in <code>weather_raw</code>. Every pipeline step writes to <code>pipeline_runs</code>; every cleaning result to <code>dq_results</code>.<br><b>Guarantee:</b> every byte downstream can be traced to a file hash or a document id; re-registering the same bytes is a no-op.<br><b>Concepts:</b> immutability, provenance, idempotency. <b>Files:</b> <code>src/bronze.py</code>, <code>src/storage.py</code>."},
+ registry:{t:"3 · Schema registry — know what you are reading",b:"A fingerprint per era (the set of required columns) and one adapter per era that maps raw columns to the uniform silver schema. The adapter is where era-specific logic lives: epoch ms → tz-aware timestamp, station name → normalised key, missing member flag → NULL. A header matching no era raises <code>SchemaDriftError</code> and the run stops.<br><b>Guarantee:</b> everything leaving this stage has the same columns, types and timezone whatever its origin.<br><b>Concepts:</b> schema drift, data contracts, adapters. <b>Files:</b> <code>src/schema_registry.py</code>."},
+ silver:{t:"4 · Silver — clean, count, validate, store",b:"Cleaning rules each produce a count (unparseable timestamps, end before start, out-of-range durations, swapped lat/lon fixed, impossible coordinates nulled, missing end station, duplicates). Then a <b>pandera</b> schema validates types and ranges — failure raises. Output is parquet partitioned by <code>season=/month=</code>, one file per source, so a re-run of a source replaces exactly its own output. Weather: one row per hour, gaps as NaN, DST handled, re-fetch overlaps dropped.<br><b>Guarantee:</b> rows that violate the contract do not exist downstream; every repair is accounted for.<br><b>Concepts:</b> quality gates vs warnings, partitioning, columnar storage. <b>Files:</b> <code>src/silver.py</code>."},
+ gold:{t:"5 · Gold — marts analysts and models read",b:"<code>gold.daily_rides</code> (rides, durations, member share or NULL, weather of the day), <code>gold.hourly_profile</code>, <code>gold.station_day</code>, <code>gold.weather_daily</code>; <code>ops.schema_registry</code>, <code>ops.dq_results</code>, <code>ops.drift_report</code>. Loads are delete-insert by (season, month): running a month twice leaves identical counts.<br><b>Guarantee:</b> one row per grain, keyed, typed, idempotent; NULL means unavailable, never zero.<br><b>Concepts:</b> grain, star-schema thinking, idempotent loads. <b>Files:</b> <code>src/gold.py</code>, <code>sql/schema.sql</code>."},
+ m2p:{t:"6 · MongoDB documents → PostgreSQL rows",b:"Decide the grain, inventory the fields, flatten nested objects into prefixed columns, zip parallel arrays into rows (or create a child table for arrays of objects), type every column, choose the key and the load rule (upsert / delete-insert), keep the provenance column. Try the live transformer in the <em>MongoDB → PostgreSQL</em> tab on the project's own documents.<br><b>Guarantee:</b> every Postgres row has a key and points back to its source document."},
+ drift:{t:"7 · Drift report",b:"Between a reference season and a current one: schema era changed? KPI availability changed (member flag lost)? PSI and KS on duration, hour of day, station mix, weekday; daily volume level. Written to <code>ops.drift_report</code> and <code>drift_reports</code>. The report must say which flags need an engineer (schema) and which need an analyst (behaviour).<br><b>Files:</b> <code>src/drift.py</code>."},
+ orch:{t:"8 · Orchestration and deployment",b:"One command per month, exit code 0/1, run log in Mongo. Path A: VM + cron; Path B: Cloud Run Job + Scheduler with Secret Manager. Prove idempotency on both; trigger a gated failure on purpose and show it in the logs. See the <em>Deployment</em> tab."},
+ docs:{t:"9 · Evidence",b:"Architecture diagram (sources → bronze → silver → gold → consumers, stores, scheduler, monitoring), five design decisions with the rejected alternative, LIMITATIONS.md, one-page executive summary for the City's mobility director, README that runs from a fresh clone, pytest green."}
+};
+document.querySelectorAll('#flow g[data-stage]').forEach(g=>g.onclick=()=>{const s=STAGES[g.dataset.stage];document.getElementById('stTitle').textContent=s.t;document.getElementById('stBody').innerHTML=`<p>${s.b}</p>`;document.querySelectorAll('#flow rect').forEach(r=>r.setAttribute('stroke-width','2'));g.querySelector('rect').setAttribute('stroke-width','4');document.getElementById('stageCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.querySelector('#flow g[data-stage="bronze"]').onclick();
+
+// ---------------- steps
+const STEPS=[
+ {n:0,t:"Set up: Atlas, Neon, GCS, repo",day:"Lab 1 · Tue 8 Dec",time:"1 h",what:"Three services and a repository, all reachable from <code>src/storage.py</code>.",concept:"Separation of stores: a document store for semi-structured evidence, a relational store for marts, object storage for files. One secret per store, never in code.",
+  how:["MongoDB Atlas: free M0 cluster, database user, <em>Network Access</em> open for the sprint, copy the SRV URI.","Neon: project, database <code>mobilite</code>, copy the pooled connection string with <code>?sslmode=require</code>; run <code>sql/schema.sql</code>.","GCP: project with billing, <code>gcloud init</code>, bucket <code>gs://&lt;project&gt;-mobilite</code>.","Repo from the student package; <code>.env</code> from <code>.env.example</code>; <code>python -c \"from src.storage import bronze_db, gold_engine; bronze_db(); gold_engine()\"</code> prints Atlas and Neon."],
+  done:["storage.py prints 'bronze store: MongoDB Atlas' and 'gold store: Neon PostgreSQL'","sql/schema.sql applied (schemas gold and ops exist)","Bucket created; .env not committed"],mistake:"Committing <code>.env</code>. Rotate the passwords if it happens — a leaked URI is a failed deployment criterion."},
+ {n:1,t:"Sources: sample data and the real thing",day:"Lab 1",time:"45 min",what:"Unzip the sample into <code>data/bronze</code>; discover the real BIXI seasons; call the weather API once by hand.",concept:"A source is a contract you did not sign. Read the files' headers before any code: three eras, three contracts.",
+  how:["<code>unzip sprint2_sample_data.zip -d data/</code> → <code>data/bronze/bixi/*.csv</code>, <code>data/bronze/weather/*.json</code>.","Print each CSV header (<code>pd.read_csv(f, nrows=0).columns</code>); write the three eras in your notebook.","<code>python -m src.download_bixi --list</code> shows the real seasons; download 2021, 2023, 2024 during the break week (large files).","Call Open-Meteo once in the browser with Montréal's coordinates; read the JSON shape (parallel arrays)."],
+  done:["Eight sample files + 27 weather JSON present","Three headers documented with what each era lacks","One real Open-Meteo response read and understood"],mistake:"Starting to code the transformation before reading all three headers. The 2022 format has no duration and no station id — that shapes the whole silver schema."},
+ {n:2,t:"Bronze: manifest and raw JSON in MongoDB",day:"Lab 1",time:"1.5 h",what:"Register every file (sha256, header, era) and land every weather month as a document.",concept:"Provenance and immutability: bronze never changes; it answers 'where did this number come from?'.",
+  how:["<code>register_file(path)</code> for each CSV → <code>file_manifest</code>; re-run it: no new document (sha256 match).","<code>load_weather_file(path)</code> for each JSON → <code>weather_raw</code> keyed by (year, month), upsert.","In Atlas, open the collections; copy one document of each into your notebook.","Write one aggregation in <code>mongosh</code> or PyMongo: files per era, bytes per era."],
+  done:["file_manifest: 8 documents with sha256, columns, schema_era","weather_raw: 27 documents, payload intact","Re-registering a file is a no-op (shown)","One aggregation pipeline written and shown"],mistake:"Storing a transformed version in bronze. Bronze is the evidence; if you reshape it, you lose the ability to re-derive."},
+ {n:3,t:"Schema registry and adapters",day:"Homework · Wed 9 – Fri 11",time:"3 h",what:"Fingerprints for the three eras; one adapter each to the uniform silver schema; stop on unknown.",concept:"Schema drift handled explicitly. An adapter isolates era-specific logic; the rest of the pipeline sees one schema.",
+  how:["Silver columns: <code>ride_id, season, month, start_ts, end_ts, duration_sec, start_station_key, end_station_key, start_lat/lon, end_lat/lon, is_member, source_file, schema_era</code>.","era_a/b: parse local strings → <code>tz_localize('America/Toronto')</code>; join station file for coordinates; key = <code>code:&lt;id&gt;</code>.","era_c: <code>pd.to_datetime(ms, unit='ms', utc=True).tz_convert(…)</code>; duration = end − start; key = <code>name:&lt;normalised name&gt;</code>; <code>is_member = NaN</code>.","<code>ride_id</code> = hash of (start_ts, end_ts, start key, end key) → deterministic across runs.","Feed a CSV with a made-up header: <code>SchemaDriftError</code>, nothing written."],
+  done:["Three adapters produce identical columns and dtypes","start_ts tz-aware in every era; era_c hours match local time","SchemaDriftError demonstrated","Station-name normalisation unifies accent/case variants"],mistake:"Treating epoch ms as local time (4–5 h shift in 2023–2024). Compare the hourly profile across eras: peaks must align."},
+ {n:4,t:"Silver: cleaning rules, gates, parquet",day:"Homework → Lab 2",time:"3 h",what:"Count every repair; validate with pandera; write parquet partitions; tidy the weather.",concept:"A quality gate is code that refuses bad data; a warning is code that reports it. Both are logged. Columnar partitioned storage makes re-runs cheap and surgical.",
+  how:["Rules, each with a counter: unparseable timestamps · end before start · duration outside 60 s–2 h · lat/lon swapped (fix) · coordinates outside Montréal (null) · missing end station · duplicates by ride_id.","<code>pa.DataFrameSchema</code> with dtypes and <code>Check.between</code>; <code>validate()</code> raises on failure.","Write <code>data/silver/rides/season=YYYY/month=MM/&lt;source&gt;.parquet</code>; a re-run of a source overwrites its own files only.","Weather: DataFrame from <code>time[]</code> + variables, assert equal lengths, drop duplicate hours, reindex to a full hourly range, DST ambiguous → NaT."],
+  done:["Cleaning log table: one row per file, counts per rule (≥ 10 planted defects visible)","A gate fails on purpose and the run stops","Parquet partitions listed","Weather months: 744/720 rows, gaps as NaN, overlap removed"],mistake:"Dropping rows silently. If the count is not in the log, the fix did not happen as far as the auditor is concerned."},
+ {n:5,t:"Gold marts, idempotent",day:"Lab 2 · Sat 12 Dec",time:"1.5 h",what:"Build the four marts and load them into Neon with delete-insert by (season, month).",concept:"Grain and idempotency. One row per grain; a load that can be repeated without changing the result.",
+  how:["<code>daily_rides</code>: group silver by date; join <code>weather_daily</code>; member_share = mean of is_member → NULL where all NaN.","<code>hourly_profile</code>: season × hour share. <code>station_day</code>: departures and arrivals per station key per day.","Load: delete rows for the (season, month) you are about to write, then append.","Prove it: counts before and after re-loading one season, identical."],
+  done:["Four gold tables populated in Neon","Before/after counts identical after a re-load","member_share NULL for 2023–2024 (never 0)","One chart per mart in the notebook"],mistake:"Computing member_share as 0 where the flag is missing. A NULL says 'unknown'; a 0 says 'no members' — the second is a lie."},
+ {n:6,t:"MongoDB documents → PostgreSQL tables",day:"Lab 2",time:"1 h",what:"Land <code>weather_raw</code> as hourly rows, <code>file_manifest</code> as <code>ops.schema_registry</code>, <code>dq_results</code> as <code>ops.dq_results</code> — typed, keyed, upserted.",concept:"Documents are nested and optional; rows are flat and typed. The conversion is a design: grain → fields → flatten → explode arrays → type → key → provenance.",
+  how:["Follow the seven steps in the <em>MongoDB → PostgreSQL</em> tab; use the live transformer on each of the three documents.","Weather: zip parallel arrays into one row per hour; key <code>ts</code>; upsert <code>ON CONFLICT (ts) DO UPDATE</code>.","Manifest: one row per document; JSON fields you keep whole (columns list) → <code>JSONB</code> or text.","Add <code>source_doc_id</code> and <code>loaded_at</code> to every row."],
+  done:["ops.schema_registry and ops.dq_results populated from Mongo","weather hourly rows keyed by ts, no duplicates after a second load","Each row traceable to a Mongo _id"],mistake:"Zipping arrays without checking lengths. One missing hour shifts every later value by one hour — and nothing errors."},
+ {n:7,t:"Drift report",day:"Lab 2 → homework",time:"1.5 h",what:"Two season pairs: 2021→2023 (across the format break) and 2023→2024 (inside the new format).",concept:"Drift has three kinds — schema, KPI continuity, distribution — and three owners. PSI measures how much a distribution moved; KS asks whether it moved at all (always yes at this n).",
+  how:["Schema: compare eras per season. Continuity: non-null share per key column, flag when it crosses 50 %.","PSI on duration, hour of day, station mix, weekday (10 quantile bins of the reference; clip zeros).","Volume level: mean rides per day ratio.","Write <code>ops.drift_report</code>; in the notebook, one paragraph per report: what moved, who acts."],
+  done:["Two report tables in ops.drift_report","2021→2023 shows schema changed + is_member broken","2023→2024 shows duration and hour-of-day PSI moderate","Interpretation names the owner of each flag"],mistake:"Reporting KS p-values as the decision. With 400 000 rides p ≈ 0 for a 1 % shift; PSI with stated thresholds is what you defend."},
+ {n:8,t:"Orchestrate and deploy, both paths",day:"Lab 3 · Tue 15 Dec → homework",time:"4 h",what:"One command per month with exit codes; VM + cron; Cloud Run Job + Scheduler; secrets outside code; a gated failure visible.",concept:"Batch jobs are judged by their failure path. Exit code → scheduler → alert. Docker trades setup effort for reproducibility and scale-to-zero.",
+  how:["<code>python -m src.run_pipeline --season 2024 --month 6</code> locally; exit 0. Fake header → exit 1.","Path A per <code>docs/deploy_guide.md</code>; crontab line; log file.","Path B: secrets, <code>gcloud run jobs deploy --source .</code>, execute, scheduler.","Run the same month twice on each path; show counts. Trigger the failure on each path; show the log."],
+  done:["Exit codes correct locally","Path A scheduled run logged","Path B scheduled execution visible in Cloud Run","Gated failure shown on both","Comparison table filled from experience"],mistake:"Baking <code>DATABASE_URL</code> into the image or pasting it in a screenshot."},
+ {n:9,t:"Evidence: real data, diagram, decisions, summary, README",day:"Homework → Lab 4 · Sat 19 Dec",time:"4 h",what:"Three real seasons through the pipeline; the architecture diagram; five decisions; LIMITATIONS.md; executive summary; fresh-clone test.",concept:"A data platform is as good as its documentation under incident. The diagram and the decisions are what a new engineer reads on day one.",
+  how:["<code>python -m src.download_bixi --seasons 2021 2023 2024</code>; run per season; drift across the break on real data.","Diagram: sources → bronze → silver → gold → consumers; stores; scheduler; what is monitored.","Five decisions, each with the alternative rejected (e.g. rides in parquet not Mongo; delete-insert not upsert; stop on drift not skip; names not codes for era_c stations; PSI thresholds).","LIMITATIONS.md; one-page summary for the mobility director; README; classmate clones and runs."],
+  done:["Real seasons in Neon with drift report","Diagram + five decisions","LIMITATIONS.md + executive summary","Fresh-clone test passed by a classmate","Link posted before Sun 20 Dec 23:59"],mistake:"A diagram that shows boxes but not where failures surface. Add the monitoring and the alert path."},
+];
+let state={};try{state=JSON.parse(localStorage.getItem('977-s2-roadmap')||'{}')}catch(e){}
+const sa=document.getElementById('stepsArea');STEPS.forEach(s=>{const d=document.createElement('div');d.className='card widget';d.id='step'+s.n;let h=`<span class="tag">Step ${s.n} · ${s.day} · ≈ ${s.time}</span><h3 style="margin-top:4px">${s.t}</h3><p>${s.what}</p><div class="card key" style="margin:8px 0;padding:8px 14px"><span class="tag key">Concept</span><p style="margin:0">${s.concept}</p></div><h4 style="margin:10px 0 4px">How</h4><ol>${s.how.map(x=>`<li>${x}</li>`).join('')}</ol><h4 style="margin:10px 0 4px">Done when</h4>`;s.done.forEach((x,i)=>{const k=`s${s.n}_${i}`;h+=`<label style="display:flex;gap:8px;align-items:flex-start;padding:4px 0"><input type="checkbox" data-k="${k}" ${state[k]?'checked':''}><span>${x}</span></label>`});h+=`<div class="card warn" style="margin:10px 0 0;padding:10px 14px"><span class="tag warn">Most common mistake</span><p style="margin:0">${s.mistake}</p></div>`;d.innerHTML=h;sa.appendChild(d)});
+const CP=["storage.py connects to Atlas and Neon (show the two prints)","file_manifest with 8 documents (sha256, era) — re-registration is a no-op","weather_raw with 27 documents; one aggregation pipeline","Three adapters → one schema; SchemaDriftError on a fake header","Cleaning log table with counts; one failing gate","Gold marts in Neon; before/after counts identical","Mongo documents landed as ops.* tables with keys","Drift report 2021→2023 with your interpretation"];
+const SUB=["src/ pipeline · sql/schema.sql · tests green · Dockerfile · requirements · .env.example","notebooks/pipeline_walkthrough.ipynb executed: evidence for every stage","Real data: ≥ 3 seasons spanning 2022 in Neon; drift across the break","Deployment evidence for both paths: scheduler config, ok run, gated failure, comparison table","docs/architecture (diagram) + five design decisions","docs/LIMITATIONS.md","One-page executive summary for the mobility director","README: fresh-clone instructions, data licences, Law 25 statement (no personal data), AI-use statement, contribution table"];
+function list(el,items,prefix){el.innerHTML=items.map((x,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:4px 0"><input type="checkbox" data-k="${prefix}${i}" ${state[prefix+i]?'checked':''}><span>${x}</span></label>`).join('')}
+list(document.getElementById('cpList'),CP,'cp');list(document.getElementById('subList'),SUB,'sub');
+function total(){let n=0,d=0;STEPS.forEach(s=>s.done.forEach((_,i)=>{n++;if(state[`s${s.n}_${i}`])d++}));return[d,n]}
+function renderProgress(){const [d,n]=total();document.getElementById('progressTxt').textContent=`Step progress: ${d} / ${n} items ticked (${Math.round(100*d/n)} %)`;document.getElementById('progressBar').style.width=(100*d/n)+'%'}
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(c=>c.onchange=()=>{state[c.dataset.k]=c.checked;try{localStorage.setItem('977-s2-roadmap',JSON.stringify(state))}catch(e){}renderProgress()});renderProgress();
+
+// ---------------- concepts
+const CONCEPTS=[
+ ["ETL vs ELT","Extract-Transform-Load transforms before storing (classic warehouses). Extract-Load-Transform stores raw first and transforms inside the platform. This sprint is ELT: bronze keeps the raw, transformation happens in silver/gold. Why: you can re-derive when a rule changes.","2 · 4"],
+ ["Medallion architecture (bronze / silver / gold)","Three zones with increasing trust: raw as received → cleaned and uniform → business-ready aggregates. Each zone has a guarantee the next one relies on. It is a contract between stages, not a folder naming convention.","2–5"],
+ ["Idempotency","Running the same job twice yields the same state. Achieved with deterministic ids, delete-insert by partition, or upserts on a key. Without it, every retry doubles your numbers.","2 · 5 · 6 · 8"],
+ ["Schema drift","The source changes its structure: renamed, dropped, re-encoded columns. Handled by fingerprinting known schemas, adapters per schema, and stopping on an unknown one. The alternative — guessing — produces wrong numbers that look right.","3"],
+ ["Data contract / quality gate","A machine-checked promise about the data (types, ranges, uniqueness, null rules). A gate fails the run; a warning reports. pandera is the tool here; Great Expectations is the industrial cousin.","4"],
+ ["Grain","What one row represents. Daily rides: one row per day. Weather hourly: one row per hour. Every mart has exactly one grain; mixing grains is the most common modelling bug.","5"],
+ ["Partitioning","Storing data split by a key (season/month) so a re-run touches only its own partition and queries read only what they need. In parquet it is the folder structure; in Postgres it is the delete-insert key.","4 · 5"],
+ ["Columnar storage (parquet)","Values stored column by column, compressed and typed. Reading two columns from a million rows costs two columns, not a million rows. The default format for a data lake.","4"],
+ ["Document store vs relational store","MongoDB: nested, optional, schema-free documents — ideal for evidence, API payloads, logs whose shape evolves. PostgreSQL: flat, typed, keyed rows — ideal for marts queried by SQL. Choosing is about the shape and the readers, not fashion.","2 · 6"],
+ ["Provenance","Every derived value traceable to its source (file hash, document id, run id). The first question in any incident is 'where did this come from?'.","2 · 6"],
+ ["Timezone handling","Naive timestamps are ambiguous; tz-aware ones are not. Decide per source (local strings vs epoch UTC), convert explicitly, store aware. DST creates one missing hour in March and one duplicated hour in November.","3 · 4"],
+ ["PSI (Population Stability Index)","Σ (cur − ref)·ln(cur/ref) over bins of the reference distribution. 0.10 / 0.25 thresholds. Unlike a p-value it does not shrink with n, so it is the practical drift measure on large data.","7"],
+ ["KS test","Kolmogorov-Smirnov compares two distributions; p-value says whether they differ at all. With hundreds of thousands of rows it is almost always 'yes' — report it, decide on PSI.","7"],
+ ["KPI continuity","A metric that stops being computable when a source changes (member share after 2021). The pipeline must surface 'unavailable', never a silent zero.","5 · 7"],
+ ["Batch orchestration","A scheduler triggers a job; the job's exit code tells the scheduler whether it worked; alerts hang off failures. Cron is the simplest scheduler; Cloud Scheduler + Cloud Run Job is the managed version.","8"],
+ ["Containers vs VMs","A container packages code and dependencies into an image built once and run anywhere; a VM is a machine you maintain. For a monthly 15-minute job, scale-to-zero containers cost near nothing; a VM costs 24/7.","8"],
+ ["Secrets management","Connection strings never live in code, images, notebooks or screenshots. Locally: .env (git-ignored). On GCP: Secret Manager injected as environment variables.","0 · 8"],
+];
+const ca=document.getElementById('conceptsArea');CONCEPTS.forEach(([t,b,s])=>{const d=document.createElement('details');d.innerHTML=`<summary>${t} <span style="color:var(--muted);font-weight:400;font-size:.85rem">· step ${s}</span></summary><p>${b}</p>`;ca.appendChild(d)});
+
+// ---------------- Mongo → Postgres transformer
+const DOCS={
+ weather:{coll:"weather_raw",table:"gold.weather_hourly",doc:{_id:"6756a1…",year:2024,month:5,file_name:"open-meteo_2024-05.json",n_hours:768,variables:["temperature_2m","precipitation","rain","snowfall","wind_speed_10m","relative_humidity_2m"],loaded_at:"2026-12-08T21:40:11Z",payload:{latitude:45.5,longitude:-73.6,timezone:"America/Toronto",hourly_units:{time:"iso8601",temperature_2m:"°C",precipitation:"mm"},hourly:{time:["2024-05-01T00:00","2024-05-01T01:00","2024-05-01T02:00","2024-05-01T03:00","…"],temperature_2m:[9.1,8.7,8.2,7.9,"…"],precipitation:[0.0,0.0,0.3,0.0,"…"],rain:[0.0,0.0,0.3,0.0,"…"],snowfall:[0,0,0,0,"…"],wind_speed_10m:[12.4,10.9,9.8,11.2,"…"],relative_humidity_2m:[71,74,78,80,"…"]}}}},
+ manifest:{coll:"file_manifest",table:"ops.schema_registry",doc:{_id:"6756a0…",file_name:"DonneesOuvertes2023.csv",path:"data/bronze/bixi/DonneesOuvertes2023.csv",kind:"rides",sha256:"3f9c…e21",size_bytes:75663405,columns:["STARTSTATIONNAME","STARTSTATIONARRONDISSEMENT","STARTSTATIONLATITUDE","STARTSTATIONLONGITUDE","ENDSTATIONNAME","ENDSTATIONARRONDISSEMENT","ENDSTATIONLATITUDE","ENDSTATIONLONGITUDE","STARTTIMEMS","ENDTIMEMS"],schema_era:"era_c",registered_at:"2026-12-08T21:38:02Z",processed:true,rows_in:486094,rows_out:486094,processed_at:"2026-12-08T21:39:30Z"}},
+ dq:{coll:"dq_results",table:"ops.dq_results",doc:{_id:"6756a2…",stage:"silver",file:"DonneesOuvertes2023.csv",schema_era:"era_c",rows_in:486094,rows_out:486094,cleaning_log:{unparseable_start_ts:0,end_before_start:0,duration_out_of_range:0,start_latlon_swapped:25906,end_coords_outside_mtl_nulled:200,missing_end_station:9721,duplicates_in_file:0},warnings:[],partitions:["data/silver/rides/season=2023/month=04/DonneesOuvertes2023.parquet","…"]}},
+ runs:{coll:"pipeline_runs",table:"ops.pipeline_runs",doc:{_id:"6756a3…",step:"silver.rides",status:"ok",at:"2026-12-08T21:39:30Z",file:"DonneesOuvertes2023.csv",rows_in:486094,rows_out:486094,warnings:[]}}
+};
+function kind(v){if(v===null||v===undefined)return'null';if(Array.isArray(v)){if(!v.length)return'array(empty)';return typeof v[0]==='object'&&v[0]!==null?'array of objects':'array of scalars'}if(typeof v==='object')return'object';if(typeof v==='boolean')return'boolean';if(typeof v==='number')return Number.isInteger(v)?'integer':'number';if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v))return'timestamp (ISO string)';return'string'}
+function pgType(k,name){if(k==='integer')return name.endsWith('bytes')||name.startsWith('rows')?'BIGINT':'INTEGER';if(k==='number')return'DOUBLE PRECISION';if(k==='boolean')return'BOOLEAN';if(k==='timestamp (ISO string)')return'TIMESTAMPTZ';if(k==='array of scalars'||k==='array(empty)'||k==='object')return'JSONB';return'TEXT'}
+function transform(){const sel=document.getElementById('docSel').value,tz=document.getElementById('tzSel').value;const D=DOCS[sel];const doc=D.doc;document.getElementById('docPre').textContent=JSON.stringify(doc,null,2);
+  let inv='<table><tr><th>Field</th><th>Kind</th><th>Decision</th></tr>';const cols=[];let explode=null;
+  const walk=(obj,prefix)=>{for(const [k,v] of Object.entries(obj)){const name=prefix?prefix+'_'+k:k;const kd=kind(v);let dec='';
+    if(k==='_id'){dec='keep as <code>source_doc_id TEXT</code> (provenance)';cols.push(['source_doc_id','TEXT','provenance'])}
+    else if(k==='payload'){dec='metadata → prefixed columns; <code>hourly</code> → explode';walk(v,'');continue}
+    else if(k==='hourly'){dec='<b>parallel arrays → one row per hour</b> (zip on <code>time</code>)';explode=v}
+    else if(k==='hourly_units'){dec='drop (regenerable metadata) or JSONB';}
+    else if(kd==='object'){dec='flatten with prefix';walk(v,name);continue}
+    else if(kd==='array of scalars'||kd==='array(empty)'){dec=`keep whole as <code>JSONB</code> (list of ${k})`;cols.push([name,'JSONB','as-is'])}
+    else if(kd==='timestamp (ISO string)'){dec=`<code>TIMESTAMPTZ</code>, parsed as ${tz==='local'?'America/Toronto':'UTC'}`;cols.push([name,'TIMESTAMPTZ','typed'])}
+    else{dec=`<code>${pgType(kd,name)}</code>${v===null?' NULL allowed':''}`;cols.push([name,pgType(kd,name),'typed'])}
+    inv+=`<tr><td><code>${name}</code></td><td>${kd}</td><td>${dec}</td></tr>`}};
+  walk(doc,'');inv+='</table>';document.getElementById('invPre').innerHTML=inv;
+  let rows=[],key,ddlCols=[];
+  if(explode){const t=explode.time.filter(x=>x!=='…');const vars=Object.keys(explode).filter(k=>k!=='time');rows=t.map((ts,i)=>Object.fromEntries([['ts',ts+(tz==='local'?' (America/Toronto)':'Z')],...vars.map(vn=>[vn,explode[vn][i]]),['source_doc_id',doc._id]]));key='ts';ddlCols=[['ts','TIMESTAMPTZ PRIMARY KEY'],...vars.map(vn=>[vn,'DOUBLE PRECISION']),['source_doc_id','TEXT NOT NULL'],['loaded_at','TIMESTAMPTZ DEFAULT now()']]}
+  else{const flat={};const fl=(o,p)=>{for(const [k,v] of Object.entries(o)){const n=p?p+'_'+k:k;if(k==='_id')flat.source_doc_id=v;else if(kind(v)==='object')fl(v,n);else flat[n]=Array.isArray(v)?JSON.stringify(v).slice(0,40)+(JSON.stringify(v).length>40?'…':''):v}};fl(doc,'');rows=[flat];key=sel==='manifest'?'sha256':'source_doc_id';ddlCols=cols.filter(c=>c[0]!=='source_doc_id').map(c=>[c[0],c[1]+(c[0]===key?' PRIMARY KEY':'')]).concat([['source_doc_id','TEXT'+(key==='source_doc_id'?' PRIMARY KEY':' NOT NULL')],['loaded_at','TIMESTAMPTZ DEFAULT now()']])}
+  const show=rows.slice(0,4);const hdr=Object.keys(show[0]);document.getElementById('rowsPre').innerHTML=`<table><tr>${hdr.map(h=>`<th>${h}</th>`).join('')}</tr>${show.map(r=>`<tr>${hdr.map(h=>`<td>${r[h]}</td>`).join('')}</tr>`).join('')}</table><p style="font-size:.85rem;color:var(--muted)">${explode?`${rows.length} rows shown from one document (a real month has 720–744 after de-duplication). Grain: one row per hour.`:'One document → one row. Nested objects flattened with a prefix; lists kept as JSONB.'}</p>`;
+  const tbl=D.table.split('.');document.getElementById('ddlPre').textContent=`CREATE SCHEMA IF NOT EXISTS ${tbl[0]};\nCREATE TABLE IF NOT EXISTS ${D.table} (\n${ddlCols.map(c=>'  '+c[0]+' '+c[1]).join(',\n')}\n);`;
+  const nonkey=ddlCols.map(c=>c[0]).filter(c=>c!==key&&c!=='loaded_at');document.getElementById('upsertPre').textContent=`INSERT INTO ${D.table} (${ddlCols.map(c=>c[0]).filter(c=>c!=='loaded_at').join(', ')})\nVALUES (${ddlCols.filter(c=>c[0]!=='loaded_at').map(c=>'%('+c[0]+')s').join(', ')})\nON CONFLICT (${key}) DO UPDATE SET\n${nonkey.map(c=>'  '+c+' = EXCLUDED.'+c).join(',\n')},\n  loaded_at = now();\n-- run twice: same rows, no duplicates (idempotent)`;
+  document.getElementById('pyPre').textContent=explode?`doc = db["weather_raw"].find_one({"year": 2024, "month": 5})
+h = doc["payload"]["hourly"]
+assert all(len(h[k]) == len(h["time"]) for k in h), "parallel arrays must be aligned"   # gate
+df = pd.DataFrame({"ts": pd.to_datetime(h["time"]), **{k: h[k] for k in h if k != "time"}})
+df["ts"] = df["ts"].dt.tz_localize("${tz==='local'?'America/Toronto':'UTC'}", ambiguous="NaT")
+df = df.drop_duplicates("ts").dropna(subset=["ts"])                                       # re-fetch overlap, DST
+df["source_doc_id"] = str(doc["_id"])
+with engine.begin() as con:                                                                # upsert row by row or via a temp table
+    for r in df.to_dict("records"):
+        con.execute(text(UPSERT_SQL), r)`:`docs = list(db["${D.coll}"].find({}))
+df = pd.json_normalize(docs, sep="_")                 # flattens nested objects with a prefix
+df = df.rename(columns={"_id": "source_doc_id"}); df["source_doc_id"] = df["source_doc_id"].astype(str)
+for c in df.columns:                                  # lists → JSON text (or JSONB)
+    if df[c].map(lambda v: isinstance(v, (list, dict))).any(): df[c] = df[c].map(json.dumps)
+for c in [c for c in df.columns if c.endswith("_at")]: df[c] = pd.to_datetime(df[c], utc=True)
+with engine.begin() as con:
+    for r in df.to_dict("records"):
+        con.execute(text(UPSERT_SQL), r)              # ON CONFLICT (${key}) DO UPDATE`;
+}
+['docSel','tzSel'].forEach(id=>document.getElementById(id).onchange=transform);transform();
+
+// ---------------- PSI explorer
+function psiCalc(ref,cur){const edges=[];for(let i=0;i<=10;i++){const q=i/10;const s=[...ref].sort((a,b)=>a-b);edges.push(s[Math.min(s.length-1,Math.floor(q*(s.length-1)))])}const bin=x=>{let b=0;for(let i=1;i<10;i++)if(x>=edges[i])b=i;return b};const r=new Array(10).fill(0),c=new Array(10).fill(0);ref.forEach(x=>r[bin(x)]++);cur.forEach(x=>c[bin(x)]++);let p=0;for(let i=0;i<10;i++){const a=Math.max(r[i]/ref.length,1e-6),b=Math.max(c[i]/cur.length,1e-6);p+=(b-a)*Math.log(b/a)}return{p,r:r.map(v=>v/ref.length),c:c.map(v=>v/cur.length)}}
+function psiDraw(){const sh=+document.getElementById('shift').value/100,sp=+document.getElementById('spread').value/100;const N=6000;const ref=[],cur=[];for(let i=0;i<N;i++){ref.push(Math.exp(Math.log(12.5)+.55*randn()));cur.push(Math.exp(Math.log(12.5*(1+sh))+.55*(1+sp)*randn()))}const {p,r,c}=psiCalc(ref,cur);const labels=r.map((_,i)=>'b'+(i+1));svgBars(document.getElementById('psiChart'),labels.flatMap((l,i)=>[l+' ref',l+' cur']),r.flatMap((v,i)=>[v,c[i]]),{fmt:v=>'',h:200,colors:r.flatMap(()=>['#999','#b5651d']),title:'Share per reference-quantile bin — grey = 2023 reference (10 % each by construction), orange = 2024'});const lvl=p<.1?'stable':p<.25?'moderate':'major';document.getElementById('psiOut').innerHTML=`Median ${sh>=0?'+':''}${(100*sh).toFixed(0)} %, spread ${sp>=0?'+':''}${(100*sp).toFixed(0)} % → PSI = <span class="big">${p.toFixed(3)}</span> → <b>${lvl}</b>. ${lvl==='stable'?'No action; log it.':lvl==='moderate'?'Flag it: an analyst should explain why rides changed (e-bikes? pricing?); models trained on 2023 need a check.':'Major: stop trusting last season\'s model until retrained; investigate the cause.'}`}
+['shift','spread'].forEach(id=>document.getElementById(id).oninput=psiDraw);psiDraw();
+</script>
+
+</body></html>
